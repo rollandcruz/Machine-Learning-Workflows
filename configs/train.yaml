@@ -1,0 +1,12 @@
+data_path: data/heart.csv
+target_column: target
+model_output_path: models/heart_model.joblib
+metrics_output_path: reports/metrics.json
+test_size: 0.2
+random_state: 42
+model:
+  n_estimators: 300
+  max_depth:
+  min_samples_leaf: 2
+  class_weight: balanced
+  n_jobs: 1

@@ -1,0 +1,44 @@
+[project]
+name = "machine-learning-workflows"
+version = "0.1.0"
+description = "A scalable machine learning workflow project for training, evaluating, and serving a heart disease classifier."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.111.0",
+    "flask>=3.0.0",
+    "joblib>=1.4.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.0",
+    "scikit-learn>=1.5.0",
+    "streamlit>=1.36.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+ml-train = "ml_workflows.train:main"
+ml-predict = "ml_workflows.predict:main"
+ml-serve = "ml_workflows.api:main"
+ml-serve-flask = "ml_workflows.flask_app:main"
+
+[build-system]
+requires = ["setuptools>=69.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
